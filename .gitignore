@@ -1,11 +1,56 @@
 # Nested clone / duplicate tree — use apps/ + packages/ at this repo root only
 FlashCards/
 
-node_modules
-dist
-build
-.expo
-.expo-shared
-web-build
+# Local notes (not for the remote repo)
+LOCAL_README.md
+
+# Dependencies
+node_modules/
+
+# Builds / caches
+dist/
+build/
+web-build/
+.expo/
+.expo-shared/
+.eas/
+.turbo/
+*.tsbuildinfo
+.metro-health-check*
+
+# Logs & OS
 *.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
 .DS_Store
+Thumbs.db
+
+# Env / secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+credentials.json
+serviceAccount*.json
+*-firebase-adminsdk*.json
+google-services.json
+GoogleService-Info.plist
+
+# Local IDE / tooling
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Generated native projects (Expo prebuild)
+/ios
+/android
+apps/mobile/ios
+apps/mobile/android

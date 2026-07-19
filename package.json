@@ -7,7 +7,7 @@
     "apps/*"
   ],
   "overrides": {
-    "expo": "~54.0.33"
+    "expo": "~54.0.36"
   },
   "scripts": {
     "dev": "npm run dev:mobile",
@@ -16,5 +16,10 @@
     "build": "npm run build --workspaces",
     "lint": "npm run lint --workspaces",
     "test": "npm run test --workspaces"
+  },
+  "dependencies": {
+    "expo": "~54.0.36",
+    "expo-dev-client": "~6.0.21",
+    "firebase": "^12.16.0"
   }
 }

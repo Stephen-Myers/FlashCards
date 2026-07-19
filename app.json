@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "c46035dc-a443-47a9-9b1e-817bdc762ded"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.stephenmyers.flashcardsmonorepo",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}

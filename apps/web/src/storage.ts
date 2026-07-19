@@ -1,8 +1,13 @@
 import type { StorageProvider, Deck, Card } from "@flashcards/core";
 import { defaultIdGenerator } from "@flashcards/core";
 
-const DECKS_KEY = "flashcards:web:decks";
-const CARDS_KEY = "flashcards:web:cards";
+function decksKey(userId: string): string {
+  return `flashcards:web:users:${userId}:decks`;
+}
+
+function cardsKey(userId: string): string {
+  return `flashcards:web:users:${userId}:cards`;
+}
 
 function loadMap<T>(key: string): Map<string, T> {
   const json = window.localStorage.getItem(key);
@@ -19,7 +24,11 @@ function saveMap<T>(key: string, map: Map<string, T>): void {
   window.localStorage.setItem(key, JSON.stringify(obj));
 }
 
-export function createWebStorageProvider(): StorageProvider {
+/** Per-user local storage. Each Firebase uid starts with an empty deck/card set. */
+export function createWebStorageProvider(userId: string): StorageProvider {
+  const DECKS_KEY = decksKey(userId);
+  const CARDS_KEY = cardsKey(userId);
+
   return {
     decks: {
       async getAllDecks(): Promise<Deck[]> {
@@ -83,4 +92,3 @@ export function createWebStorageProvider(): StorageProvider {
     }
   };
 }
-

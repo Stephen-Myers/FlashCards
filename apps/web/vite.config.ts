@@ -6,7 +6,8 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@flashcards/core": path.resolve(__dirname, "../../packages/core/src/index.ts")
+      "@flashcards/core": path.resolve(__dirname, "../../packages/core/src/index.ts"),
+      "@flashcards/firebase": path.resolve(__dirname, "../../packages/firebase/src/index.ts")
     }
   },
   server: {

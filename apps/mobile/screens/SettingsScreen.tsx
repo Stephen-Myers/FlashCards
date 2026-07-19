@@ -6,11 +6,13 @@ import {
   Platform,
   StyleSheet,
   TouchableOpacity,
-  useWindowDimensions
+  useWindowDimensions,
+  ActivityIndicator
 } from "react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useAppTheme, THEME_ACCENTS } from "../themeContext";
 import { usePreferences } from "../preferencesContext";
+import { useAuth } from "../authContext";
 
 const COLOR_SWATCH = 44;
 const GRID_GAP = 12;
@@ -19,14 +21,62 @@ const GRID_COLUMNS = 3;
 export const SettingsScreen: React.FC = () => {
   const { isDark, setDarkMode, colors, accentId, setAccentId } = useAppTheme();
   const { deckListDeleteMode, setDeckListDeleteMode } = usePreferences();
+  const { user, signOut } = useAuth();
   const [themesOpen, setThemesOpen] = React.useState(false);
+  const [signingOut, setSigningOut] = React.useState(false);
+  const [signOutError, setSignOutError] = React.useState<string | null>(null);
   const { width: windowWidth } = useWindowDimensions();
   const contentPad = 16;
   const gridWidth = windowWidth - contentPad * 2;
   const gridPad = Math.max(0, (gridWidth - GRID_COLUMNS * COLOR_SWATCH - (GRID_COLUMNS - 1) * GRID_GAP) / 2);
 
+  async function onSignOut() {
+    setSignOutError(null);
+    setSigningOut(true);
+    try {
+      await signOut();
+    } catch (e) {
+      setSignOutError(e instanceof Error ? e.message : "Could not sign out.");
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
   return (
     <View style={{ flex: 1, padding: contentPad, backgroundColor: colors.background }}>
+      <View
+        style={{
+          paddingVertical: 12,
+          borderBottomWidth: StyleSheet.hairlineWidth,
+          borderBottomColor: colors.border,
+          marginBottom: 4
+        }}
+      >
+        <Text style={{ fontSize: 13, fontWeight: "600", color: colors.textSecondary, marginBottom: 6 }}>
+          Account
+        </Text>
+        <Text style={{ fontSize: 17, color: colors.text }} numberOfLines={1}>
+          {user?.email ?? "Signed in"}
+        </Text>
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel="Sign out"
+          onPress={onSignOut}
+          disabled={signingOut}
+          activeOpacity={0.65}
+          style={{ marginTop: 12, paddingVertical: 8, alignSelf: "flex-start" }}
+        >
+          {signingOut ? (
+            <ActivityIndicator color={colors.accent} />
+          ) : (
+            <Text style={{ fontSize: 17, color: "#ff3b30", fontWeight: "500" }}>Sign out</Text>
+          )}
+        </TouchableOpacity>
+        {signOutError ? (
+          <Text style={{ fontSize: 14, color: "#ff3b30", marginTop: 4 }}>{signOutError}</Text>
+        ) : null}
+      </View>
+
       <TouchableOpacity
         accessibilityRole="button"
         accessibilityLabel={themesOpen ? "Collapse themes" : "Expand themes"}

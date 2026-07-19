@@ -5,7 +5,9 @@
     "baseUrl": ".",
     "paths": {
       "@flashcards/core": ["../../packages/core/src/index.ts"],
-      "@flashcards/core/*": ["../../packages/core/src/*"]
+      "@flashcards/core/*": ["../../packages/core/src/*"],
+      "@flashcards/firebase": ["../../packages/firebase/src/index.ts"],
+      "@flashcards/firebase/*": ["../../packages/firebase/src/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]
