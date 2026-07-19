@@ -10,6 +10,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StorageProviderContext, createAsyncStorageProvider } from "./storageContext";
 import { ThemeProvider, useAppTheme } from "./themeContext";
 import { PreferencesProvider } from "./preferencesContext";
+import { AuthProvider, useAuth } from "./authContext";
+import { AuthScreen } from "./screens/AuthScreen";
 import { DeckListScreen } from "./screens/DeckListScreen";
 import { SettingsScreen } from "./screens/SettingsScreen";
 import { DeckDetailScreen } from "./screens/DeckDetailScreen";
@@ -87,10 +89,14 @@ function NavigationRoot() {
 
 function AppShell() {
   const { colors } = useAppTheme();
+  const { user, initializing } = useAuth();
   const [iconsLoaded] = useFonts(MaterialIcons.font);
-  const storageProvider = React.useMemo(() => createAsyncStorageProvider(), []);
+  const storageProvider = React.useMemo(
+    () => (user ? createAsyncStorageProvider(user.uid) : null),
+    [user]
+  );
 
-  if (!iconsLoaded) {
+  if (!iconsLoaded || initializing) {
     return (
       <SafeAreaProvider>
         <View
@@ -107,10 +113,18 @@ function AppShell() {
     );
   }
 
+  if (!user || !storageProvider) {
+    return (
+      <SafeAreaProvider>
+        <AuthScreen />
+      </SafeAreaProvider>
+    );
+  }
+
   return (
     <SafeAreaProvider>
       <View style={{ flex: 1, backgroundColor: colors.background }}>
-        <StorageProviderContext.Provider value={storageProvider}>
+        <StorageProviderContext.Provider value={storageProvider} key={user.uid}>
           <NavigationRoot />
         </StorageProviderContext.Provider>
       </View>
@@ -123,7 +137,9 @@ export default function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider>
         <PreferencesProvider>
-          <AppShell />
+          <AuthProvider>
+            <AppShell />
+          </AuthProvider>
         </PreferencesProvider>
       </ThemeProvider>
     </GestureHandlerRootView>

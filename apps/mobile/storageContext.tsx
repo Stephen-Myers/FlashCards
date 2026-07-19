@@ -13,8 +13,13 @@ export function useStorage(): StorageProvider {
   return ctx;
 }
 
-const DECKS_KEY = "flashcards:decks";
-const CARDS_KEY = "flashcards:cards";
+function decksKey(userId: string): string {
+  return `flashcards:users:${userId}:decks`;
+}
+
+function cardsKey(userId: string): string {
+  return `flashcards:users:${userId}:cards`;
+}
 
 async function loadMap<T>(key: string): Promise<Map<string, T>> {
   const json = await AsyncStorage.getItem(key);
@@ -31,7 +36,11 @@ async function saveMap<T>(key: string, map: Map<string, T>): Promise<void> {
   await AsyncStorage.setItem(key, JSON.stringify(obj));
 }
 
-export function createAsyncStorageProvider(): StorageProvider {
+/** Per-user local storage. Each Firebase uid gets an empty deck/card set until they create content. */
+export function createAsyncStorageProvider(userId: string): StorageProvider {
+  const DECKS_KEY = decksKey(userId);
+  const CARDS_KEY = cardsKey(userId);
+
   return {
     decks: {
       async getAllDecks(): Promise<Deck[]> {
@@ -100,4 +109,3 @@ export function createAsyncStorageProvider(): StorageProvider {
     }
   };
 }
-
