@@ -1,21 +1,28 @@
 import { initializeApp } from "firebase/app";
 
-// Your web app's Firebase configuration
+function env(name: string): string {
+  const value =
+    (typeof process !== "undefined" &&
+      (process.env[`EXPO_PUBLIC_${name}`] ?? process.env[`VITE_${name}`])) ||
+    undefined;
+  if (!value) {
+    throw new Error(
+      `Missing Firebase config "${name}". Set EXPO_PUBLIC_${name} (or VITE_${name}) in your .env file.`
+    );
+  }
+  return value;
+}
+
 const firebaseConfig = {
-  apiKey: "AIzaSyCURCaXSrm2PRRf-1CRuF1Ryhkq33xac_k",
-  authDomain: "flashcards-1ff87.firebaseapp.com",
-  projectId: "flashcards-1ff87",
-  storageBucket: "flashcards-1ff87.firebasestorage.app",
-  messagingSenderId: "645120853935",
-  appId: "1:645120853935:web:415068cfc5d22b1dec515a"
+  apiKey: env("FIREBASE_API_KEY"),
+  authDomain: env("FIREBASE_AUTH_DOMAIN"),
+  projectId: env("FIREBASE_PROJECT_ID"),
+  storageBucket: env("FIREBASE_STORAGE_BUCKET"),
+  messagingSenderId: env("FIREBASE_MESSAGING_SENDER_ID"),
+  appId: env("FIREBASE_APP_ID")
 };
 
-// Initialize Firebase
 export const app = initializeApp(firebaseConfig);
 
 export { getAuthErrorMessage } from "./authErrors";
-export {
-  signInWithEmail,
-  signUpWithEmail,
-  signOutUser
-} from "./authApi";
+export { signInWithEmail, signUpWithEmail, signOutUser } from "./authApi";
